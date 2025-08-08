@@ -1,0 +1,177 @@
+/* =========================
+   Global CSS Variables
+   ========================= */
+:root {
+  /* Light mode palette */
+  --color-bg: #ffffff;
+  --color-text: #1e1e1e;
+  --color-primary: #4a90e2;
+  --color-secondary: #50e3c2;
+  --color-accent: #f5a623;
+  --color-muted: #f0f0f0;
+
+  /* Dark mode palette */
+  --color-bg-dark: #1a1a1a;
+  --color-text-dark: #f5f5f5;
+  --color-primary-dark: #7bb1f9;
+  --color-secondary-dark: #6ef5da;
+  --color-accent-dark: #ffb74d;
+  --color-muted-dark: #2a2a2a;
+
+  /* Fonts */
+  --font-main: 'Poppins', sans-serif;
+  --font-size-base: 16px;
+  --line-height: 1.6;
+
+  /* Layout sizing */
+  --max-width: 1200px;
+  --transition-speed: 0.3s;
+}
+
+/* =========================
+   Base Styles
+   ========================= */
+body {
+  font-family: var(--font-main);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+body.dark-mode {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+/* =========================
+   Container & Layout
+   ========================= */
+.container {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 0 1rem;
+}
+
+/* =========================
+   Header
+   ========================= */
+header {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0;
+  text-align: center;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+nav ul li {
+  margin: 0 1rem;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+nav ul li a:hover {
+  color: var(--color-secondary);
+}
+
+/* =========================
+   Sections
+   ========================= */
+section {
+  padding: 4rem 0;
+}
+
+section:nth-child(even) {
+  background-color: var(--color-muted);
+}
+
+body.dark-mode section:nth-child(even) {
+  background-color: var(--color-muted-dark);
+}
+
+/* =========================
+   Portfolio Grid
+   ========================= */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.portfolio-item {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+body.dark-mode .portfolio-item {
+  background-color: var(--color-muted-dark);
+}
+
+.portfolio-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.portfolio-item img {
+  width: 100%;
+  display: block;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+.btn {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color var(--transition-speed);
+}
+
+.btn:hover {
+  background-color: var(--color-accent);
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  background-color: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* =========================
+   Responsive Adjustments
+   ========================= */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+  }
+}

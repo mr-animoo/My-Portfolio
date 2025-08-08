@@ -1,0 +1,84 @@
+/* =========================
+   Theme Detection & Toggle
+   ========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  const body = document.body;
+
+  // Check saved preference
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+    body.classList.toggle("dark-mode", savedTheme === "dark");
+  } else {
+    // Detect system preference
+    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      body.classList.add("dark-mode");
+    }
+  }
+
+  // Dark mode toggle button
+  const themeToggleBtn = document.getElementById("theme-toggle");
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+      localStorage.setItem("theme", body.classList.contains("dark-mode") ? "dark" : "light");
+    });
+  }
+});
+
+/* =========================
+   Mobile Navigation Toggle
+   ========================= */
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.querySelector("nav ul");
+
+if (navToggle && navMenu) {
+  navToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("show");
+  });
+}
+
+/* =========================
+   Smooth Scrolling
+   ========================= */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+
+/* =========================
+   Contact Form Validation
+   ========================= */
+const contactForm = document.getElementById("contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = contactForm.querySelector('input[name="name"]');
+    const email = contactForm.querySelector('input[name="email"]');
+    const message = contactForm.querySelector('textarea[name="message"]');
+
+    let isValid = true;
+
+    if (!name.value.trim()) {
+      alert("Please enter your name.");
+      isValid = false;
+    }
+    if (!email.value.trim() || !/\S+@\S+\.\S+/.test(email.value)) {
+      alert("Please enter a valid email address.");
+      isValid = false;
+    }
+    if (!message.value.trim()) {
+      alert("Please enter a message.");
+      isValid = false;
+    }
+
+    if (isValid) {
+      alert("Message sent successfully!");
+      contactForm.reset();
+    }
+  });
+}
